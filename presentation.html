@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rocket Elevators - Fleet & Safety Report</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-family: 'Inter', 'Segoe UI', sans-serif; }
+    .slide { display: none; }
+    .slide.active { display: flex; }
+  </style>
+</head>
+<body class="bg-slate-950 min-h-screen flex flex-col items-center justify-start py-8 px-4">
+
+  <div class="w-full max-w-4xl">
+
+    <!-- ───── SLIDES ───── -->
+    <div id="slide-container">
+
+      <!-- Slide 1: Title -->
+      <div class="slide active flex-col justify-center items-center text-center bg-slate-800 rounded-2xl p-16"
+           style="min-height:420px" id="s1">
+        <p class="text-blue-400 text-xs font-semibold uppercase tracking-widest mb-6">AND-102 Task 7</p>
+        <h1 class="text-5xl font-bold text-white leading-tight mb-6">Rocket Elevators<br>Fleet &amp; Safety Report</h1>
+        <p class="text-slate-400 text-lg max-w-xl">What 43,297 elevator records reveal about our compliance gaps and the incidents that matter most</p>
+        <div class="mt-10 text-slate-600 text-sm">May 2026</div>
+      </div>
+
+      <!-- Slide 2: The Data -->
+      <div class="slide flex-col bg-slate-800 rounded-2xl p-12"
+           style="min-height:420px" id="s2">
+        <h2 class="text-3xl font-bold text-white mb-2">What we analyzed</h2>
+        <p class="text-slate-400 mb-8 text-sm">Four previously separate data sources, now unified into one fleet record</p>
+        <div class="grid grid-cols-2 gap-5">
+          <div class="bg-slate-700 rounded-xl p-6 border border-slate-600">
+            <div class="text-4xl font-bold text-blue-400 mb-1">43,297</div>
+            <div class="text-white font-semibold text-sm">active elevators profiled</div>
+            <div class="text-slate-400 text-xs mt-1">Licences, installations, alteration history, inspection record — all in one place</div>
+          </div>
+          <div class="bg-slate-700 rounded-xl p-6 border border-slate-600">
+            <div class="text-4xl font-bold text-blue-400 mb-1">143,181</div>
+            <div class="text-white font-semibold text-sm">inspection visits on record</div>
+            <div class="text-slate-400 text-xs mt-1">Summarized per elevator: last visit date, outcome, total count</div>
+          </div>
+          <div class="bg-slate-700 rounded-xl p-6 border border-slate-600">
+            <div class="text-4xl font-bold text-blue-400 mb-1">31,619</div>
+            <div class="text-white font-semibold text-sm">alteration events logged</div>
+            <div class="text-slate-400 text-xs mt-1">Across 22,340 distinct devices — heavily altered units flagged</div>
+          </div>
+          <div class="bg-slate-700 rounded-xl p-6 border border-slate-600">
+            <div class="text-4xl font-bold text-blue-400 mb-1">2,445</div>
+            <div class="text-white font-semibold text-sm">incident reports analyzed</div>
+            <div class="text-slate-400 text-xs mt-1">Every written narrative, read and categorized by pattern</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Compliance Gap — DOUGHNUT CHART -->
+      <div class="slide flex-col bg-slate-800 rounded-2xl p-12"
+           style="min-height:420px" id="s3">
+        <h2 class="text-3xl font-bold text-white mb-1">Compliance gap: 1 in 13 elevators</h2>
+        <p class="text-slate-400 mb-6 text-sm">Of 43,297 active devices, 3,436 have no inspection record whatsoever</p>
+        <div class="flex gap-8 items-center flex-1">
+          <div class="flex-shrink-0" style="width:260px; height:260px;">
+            <canvas id="chart-compliance"></canvas>
+          </div>
+          <div class="flex-1 space-y-4">
+            <div class="flex items-start gap-3">
+              <div class="w-4 h-4 rounded-sm mt-1 flex-shrink-0" style="background:#3b82f6"></div>
+              <div>
+                <div class="text-white font-bold text-2xl">39,861</div>
+                <div class="text-slate-400 text-sm">have at least one inspection on record —
+                  <span class="text-blue-400 font-semibold">92.1% of fleet</span></div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-4 h-4 rounded-sm mt-1 flex-shrink-0" style="background:#ef4444"></div>
+              <div>
+                <div class="text-white font-bold text-2xl">3,436</div>
+                <div class="text-slate-400 text-sm"><span class="text-red-400 font-semibold">no inspection record at all</span> —
+                  <span class="text-red-400 font-semibold">7.9% of fleet</span></div>
+              </div>
+            </div>
+            <div class="bg-slate-700 rounded-xl p-4 border border-slate-600">
+              <p class="text-slate-300 text-sm">
+                <span class="text-white font-semibold">What this means:</span>
+                We have no evidence these 3,436 elevators are safe. They could be new installations or devices that have slipped off the inspection schedule. Either way, they are the top priority for an operations audit.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: Incident Breakdown — HORIZONTAL BAR CHART -->
+      <div class="slide flex-col bg-slate-800 rounded-2xl p-12"
+           style="min-height:420px" id="s4">
+        <h2 class="text-3xl font-bold text-white mb-1">What the incident reports actually say</h2>
+        <p class="text-slate-400 mb-4 text-sm">2,445 narratives grouped into five categories by co-occurring pattern</p>
+        <div class="flex-1" style="position:relative; min-height:290px;">
+          <canvas id="chart-incidents"></canvas>
+        </div>
+      </div>
+
+      <!-- Slide 5: Key Insight — COMPARISON BAR CHART -->
+      <div class="slide flex-col bg-slate-800 rounded-2xl p-12"
+           style="min-height:420px" id="s5">
+        <h2 class="text-3xl font-bold text-white mb-1">The finding that changes our priorities</h2>
+        <p class="text-slate-400 mb-4 text-sm">Word frequency said "door" — context analysis tells a different story</p>
+        <div class="flex gap-6 items-start flex-1">
+          <div class="flex-1" style="position:relative; height:290px;">
+            <canvas id="chart-compare"></canvas>
+          </div>
+          <div class="w-64 flex-shrink-0 space-y-3 pt-2">
+            <div class="bg-slate-700 rounded-xl p-4 border border-slate-600">
+              <div class="text-slate-400 text-xs font-semibold uppercase tracking-wide mb-1">What word count suggested</div>
+              <p class="text-slate-300 text-sm">"Door" was the most common word, making it look like the dominant problem.</p>
+            </div>
+            <div class="bg-orange-900 rounded-xl p-4 border border-orange-600">
+              <div class="text-orange-400 text-xs font-semibold uppercase tracking-wide mb-1">What context analysis shows</div>
+              <p class="text-orange-200 text-sm">Falls are the real #1 at 35%. "Door" appears in fall, water, and finger-pinch reports — three separate problems sharing one word.</p>
+            </div>
+            <div class="bg-slate-700 rounded-xl p-4 border border-slate-600">
+              <p class="text-slate-300 text-xs">
+                <span class="text-white font-semibold">Root cause of falls:</span>
+                elevator stopping above or below floor level — a leveling problem, not a door hardware problem.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 6: Recommendations -->
+      <div class="slide flex-col bg-slate-800 rounded-2xl p-12"
+           style="min-height:420px" id="s6">
+        <h2 class="text-3xl font-bold text-white mb-8">Three actions, grounded in the data</h2>
+        <div class="space-y-5">
+          <div class="flex gap-5 bg-red-900 rounded-xl p-5 border border-red-700">
+            <div class="text-3xl font-bold text-red-400 flex-shrink-0 w-10 text-center">1</div>
+            <div>
+              <div class="text-white font-semibold mb-1">Audit the 3,436 uninspected elevators — immediately</div>
+              <p class="text-red-200 text-sm">Confirm whether each is newly installed or overdue. Create a follow-up campaign for the overdue group. No compliance signal means unknown risk in service.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-orange-900 rounded-xl p-5 border border-orange-700">
+            <div class="text-3xl font-bold text-orange-400 flex-shrink-0 w-10 text-center">2</div>
+            <div>
+              <div class="text-white font-semibold mb-1">Shift maintenance toward leveling calibration and door-sill alignment</div>
+              <p class="text-orange-200 text-sm">35% of incidents are falls at the threshold. Prioritise leveling checks on 42,405 passenger elevators over door hardware. Retrain field staff on what the leading cause actually is.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 bg-blue-900 rounded-xl p-5 border border-blue-700">
+            <div class="text-3xl font-bold text-blue-400 flex-shrink-0 w-10 text-center">3</div>
+            <div>
+              <div class="text-white font-semibold mb-1">Add a pit drainage check to every routine inspection</div>
+              <p class="text-blue-200 text-sm">25% of incidents involve water — sump pumps and pit drainage, not weather. A one-item checklist addition catches these early, especially on the 51 heavily altered devices already flagged.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ───── NAVIGATION ───── -->
+    <div class="flex items-center justify-between mt-5">
+      <button id="prev-btn"
+        class="px-5 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-sm font-medium transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+        disabled>&larr; Previous</button>
+      <span id="counter" class="text-slate-500 text-sm">Slide 1 of 6</span>
+      <button id="next-btn"
+        class="px-5 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-sm font-medium transition-colors">
+        Next &rarr;</button>
+    </div>
+
+
+  </div>
+
+  <script>
+    // ── Chart.js global dark defaults ──
+    Chart.defaults.color = '#94a3b8';
+    Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
+
+    // ── Speaker notes ──
+    const notes = [
+      {
+        timing: '~15 sec',
+        text: 'Good morning. Today I\'ll walk you through what 43,000 elevator records tell us about our compliance gaps and where our incidents actually come from — and three actions to address both.'
+      },
+      {
+        timing: '~30 sec',
+        text: 'We merged four data sources — licences, installations, alteration histories, and inspection reports — into one record per elevator. Result: 43,297 active devices fully profiled, 143,000 inspection visits summarized, and 2,445 incident reports read and categorized by pattern.'
+      },
+      {
+        timing: '~40 sec',
+        text: 'First finding: 3,436 elevators — 1 in 13 — have no inspection record at all. That is the red slice on the chart. We have no evidence these devices are safe. They could be new installations or units that fell off the schedule. Either way, they are the top operations priority.'
+      },
+      {
+        timing: '~35 sec',
+        text: '2,445 incident reports, grouped into five categories. The two largest: passenger falls at 35%, water damage at 25% — six out of ten incidents between them. The top bar leads into something important about where we have been focusing our maintenance budget.'
+      },
+      {
+        timing: '~50 sec',
+        text: 'Before this analysis, counting words made it look like door problems dominated. The data says otherwise. Falls account for 35% of incidents. Door-related: 15%. The word "door" appears in fall reports, water reports, and finger-pinch reports — three different problems. The root cause of falls is the elevator stopping above or below floor level. That is a leveling problem, not a door hardware problem. We may have been maintaining for the wrong thing.'
+      },
+      {
+        timing: '~45 sec',
+        text: 'Three actions. One: audit the 3,436 uninspected elevators — confirm status, campaign for the overdue ones. Two: shift maintenance to leveling calibration across 42,000 passenger elevators — that is where 35% of incidents originate. Three: add a pit drainage check to every routine inspection — water is 25% of all incidents and the reports point at sump pumps, not weather. All three are operationally straightforward. Happy to take questions.'
+      }
+    ];
+
+    // ── Slide state ──
+    const slides = document.querySelectorAll('.slide');
+    const counterEl = document.getElementById('counter');
+    const prevBtn   = document.getElementById('prev-btn');
+    const nextBtn   = document.getElementById('next-btn');
+    let current = 0;
+    const initialized = {};
+
+    // ── Lazy chart initialization ──
+    function initChart(n) {
+      if (n === 2) {
+        new Chart(document.getElementById('chart-compliance'), {
+          type: 'doughnut',
+          data: {
+            labels: ['Inspected (92.1%)', 'No record (7.9%)'],
+            datasets: [{
+              data: [39861, 3436],
+              backgroundColor: ['#3b82f6', '#ef4444'],
+              borderColor: ['#1e40af', '#991b1b'],
+              borderWidth: 2,
+              hoverOffset: 10
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            cutout: '60%',
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { color: '#94a3b8', font: { size: 12 }, padding: 16, boxWidth: 14 }
+              },
+              tooltip: {
+                callbacks: {
+                  label: ctx => ` ${ctx.label}: ${ctx.raw.toLocaleString()} elevators`
+                }
+              }
+            }
+          }
+        });
+      }
+
+      if (n === 3) {
+        const counts = [845, 610, 407, 366, 217];
+        new Chart(document.getElementById('chart-incidents'), {
+          type: 'bar',
+          data: {
+            labels: [
+              'Passenger Falls & Injuries',
+              'Water Damage / Flooding',
+              'Mechanical / Equipment Failure',
+              'Door-Related Incidents',
+              'Entrapment & Leveling Issues'
+            ],
+            datasets: [{
+              label: 'Share of all incidents',
+              data: [34.6, 24.9, 16.6, 15.0, 8.9],
+              backgroundColor: ['#f97316', '#60a5fa', '#fbbf24', '#4ade80', '#c084fc'],
+              borderColor:     ['#ea580c', '#3b82f6', '#d97706', '#22c55e', '#a855f7'],
+              borderWidth: 1,
+              borderRadius: 5
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: ctx =>
+                    ` ${ctx.raw}%  —  ${counts[ctx.dataIndex].toLocaleString()} reports`
+                }
+              }
+            },
+            scales: {
+              x: {
+                max: 42,
+                ticks: { callback: v => v + '%', color: '#94a3b8' },
+                grid: { color: 'rgba(255,255,255,0.06)' }
+              },
+              y: {
+                ticks: { color: '#e2e8f0', font: { size: 13 } },
+                grid: { display: false }
+              }
+            }
+          }
+        });
+      }
+
+      if (n === 4) {
+        new Chart(document.getElementById('chart-compare'), {
+          type: 'bar',
+          data: {
+            labels: ['Passenger Falls\n& Injuries', 'Door-Related\nIncidents'],
+            datasets: [{
+              label: 'Actual share of incidents (%)',
+              data: [34.6, 15.0],
+              backgroundColor: ['#f97316', '#64748b'],
+              borderColor:     ['#ea580c', '#475569'],
+              borderWidth: 1,
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                labels: { color: '#94a3b8', font: { size: 12 }, padding: 16, boxWidth: 14 }
+              },
+              tooltip: {
+                callbacks: {
+                  label: ctx => ` ${ctx.raw}% of all incidents`
+                }
+              }
+            },
+            scales: {
+              x: {
+                ticks: { color: '#e2e8f0', font: { size: 13 } },
+                grid: { display: false }
+              },
+              y: {
+                max: 45,
+                ticks: { callback: v => v + '%', color: '#94a3b8' },
+                grid: { color: 'rgba(255,255,255,0.06)' },
+                title: {
+                  display: true,
+                  text: 'Share of all incidents (%)',
+                  color: '#64748b',
+                  font: { size: 11 }
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // ── Navigation ──
+    function show(n) {
+      slides[current].classList.remove('active');
+      slides[n].classList.add('active');
+      current = n;
+      counterEl.textContent = `Slide ${n + 1} of ${slides.length}`;
+      prevBtn.disabled = n === 0;
+      nextBtn.disabled = n === slides.length - 1;
+      if (!initialized[n]) {
+        initialized[n] = true;
+        initChart(n);
+      }
+    }
+
+    prevBtn.addEventListener('click', () => { if (current > 0) show(current - 1); });
+    nextBtn.addEventListener('click', () => { if (current < slides.length - 1) show(current + 1); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { if (current < slides.length - 1) show(current + 1); }
+      if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   { if (current > 0) show(current - 1); }
+    });
+
+    show(0);
+  </script>
+</body>
+</html>
